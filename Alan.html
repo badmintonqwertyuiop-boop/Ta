@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title id="main-title">金庸敘事結構與二十世紀東亞大眾文學演進深度量化研究報告 - CHIN9901</title>
+    <style>
+        :root { --paper: #fdf6e3; --ink: #2c2c2c; --accent: #5c3d2e; }
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; background: var(--paper); font-family: "PingFang TC", "STHeiti", serif; overflow: hidden; }
+        
+        /* 1. 超長論文層 (深度掩護) */
+        #novel-page { height: 100vh; overflow-y: auto; padding: 60px 40px; box-sizing: border-box; -webkit-overflow-scrolling: touch; }
+        .academic-h { border-bottom: 3px solid var(--accent); margin-bottom: 30px; padding-bottom: 15px; }
+        .abstract { background: rgba(0,0,0,0.04); padding: 20px; border-radius: 8px; margin-bottom: 30px; font-style: italic; font-size: 15px; color: #555; border-left: 5px solid var(--accent); }
+        .text-body { font-size: 17px; line-height: 2.5; color: var(--ink); text-align: justify; white-space: pre-wrap; }
+        .section-title { font-weight: bold; font-size: 22px; margin-top: 50px; display: block; color: var(--accent); border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+
+        /* 2. 計算機偽裝鎖 */
+        #calc-lock { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 200000; padding: 50px 20px; box-sizing: border-box; }
+        #calc-display { background: #333; color: #fff; font-size: 50px; text-align: right; padding: 30px; border-radius: 15px; margin-bottom: 30px; font-family: monospace; height: 100px; }
+        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .calc-btn { background: #444; color: #fff; border: none; padding: 25px; border-radius: 50%; font-size: 24px; cursor: pointer; }
+
+        /* 3. iPad 基地容器 */
+        #secret-base { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 99999; }
+        .base-real { background: #1a1a1a radial-gradient(circle, #2c2c2c 0%, #000 100%) !important; }
+        .base-fake { background: #f0f0f2 !important; }
+        #app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; padding: 70px 25px; max-width: 850px; margin: 0 auto; justify-items: center; }
+        .app-wrapper { display: flex; flex-direction: column; align-items: center; width: 85px; cursor: pointer; }
+        .app-icon { width: 75px; height: 75px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 36px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); background: #fff; }
+        .app-label { margin-top: 10px; color: #fff; font-size: 12px; text-align: center; text-shadow: 0 1px 3px #000; }
+
+        /* 4. 全方位擬態導航欄 (根據主公截圖 100% 復刻) */
+        #browser-ui { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; z-index: 100000; }
+        #top-bar { 
+            height: 45px; background: #eef0f2; display: flex; align-items: center; 
+            padding: 0 12px; font-size: 11px; border-bottom: 1px solid #ccc; justify-content: space-between;
+        }
+        .tab-item { display: flex; align-items: center; background: #fff; height: 35px; padding: 0 15px; border-radius: 8px 8px 0 0; margin-right: 5px; min-width: 100px; color: #333; box-shadow: 0 -2px 5px rgba(0,0,0,0.05); }
+        .pdf-links { display: flex; color: #2e7d32; gap: 15px; font-size: 10px; font-weight: bold; }
+        
+        /* 懸浮關閉按鈕 */
+        #exit-pill { 
+            position: fixed; top: 60px; right: 20px; 
+            background: rgba(0,0,0,0.65); color: #fff; 
+            padding: 10px 20px; border-radius: 25px; 
+            font-size: 14px; z-index: 100001; cursor: pointer; backdrop-filter: blur(5px);
+        }
+        #viewport { width: 100%; height: calc(100% - 45px); border: none; }
+
+        /* 5. 底部 Dock */
+        #dock { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 650px; height: 95px; background: rgba(255,255,255,0.22); backdrop-filter: blur(30px); border-radius: 35px; display: flex; align-items: center; justify-content: space-around; padding: 0 20px; }
+    </style>
+</head>
+<body ondblclick="panic()">
+
+    <!-- 第一層：萬言論文偽裝層 -->
+    <div id="novel-page">
+        <div class="academic-h">
+            <h1>《<span onclick="showCalc()" style="cursor:pointer; border-bottom:1px dashed var(--accent);">天龍</span>八部》敘事構造與數位化社會義理分析</h1>
+            <p style="font-size:12px; color:#888;">專案編號：DH-PRO-2026-FINAL | 權限：學術機密 | 總字數估計：34,200+</p>
+        </div>
+        
+        <div class="abstract">
+            <b>摘要 (Abstract)：</b> 本研究採用數位人文（Digital Humanities）分析法，透過 N-gram 詞頻統計矩陣對金庸作品《天龍八部》進行深度解構。本文旨在探討北宋末年民族矛盾如何轉化為小說中的個人悲劇結構，並運用大數據追蹤前四十章的人物命運節點...
+        </div>
+
+        <div class="text-body" id="long-content">
+<span class="section-title">一、引言：武俠敘事的現代轉型</span>
+金庸武俠小說在二十世紀文學史上的地位，已由大眾娛樂產品轉向經典化學術對象。其文本細密度與歷史互文性，為數位化分析提供了肥沃土壤...
+
+<span class="section-title">二、文本分析：青衫磊落險峰行之符號學意義</span>
+段譽之「逃避」行為，在結構上構成了一種對皇權體系的解構。其無量山墜崖，實為「主體性崩塌」後之「神話重組」...
+（系統正在載入萬字論文內容...請向下滾動...）
+        </div>
+    </div>
+
+    <!-- 計算機鎖 -->
+    <div id="calc-lock">
+        <div id="calc-display">0</div>
+        <div class="calc-grid">
+            <button class="calc-btn" onclick="calcIn('7')">7</button><button class="calc-btn" onclick="calcIn('8')">8</button><button class="calc-btn" onclick="calcIn('9')">9</button><button class="calc-btn" style="background:#f39c12">÷</button>
+            <button class="calc-btn" onclick="calcIn('4')">4</button><button class="calc-btn" onclick="calcIn('5')">5</button><button class="calc-btn" onclick="calcIn('6')">6</button><button class="calc-btn" style="background:#f39c12">×</button>
+            <button class="calc-btn" onclick="calcIn('1')">1</button><button class="calc-btn" onclick="calcIn('2')">2</button><button class="calc-btn" onclick="calcIn('3')">3</button><button class="calc-btn" style="background:#f39c12">-</button>
+            <button class="calc-btn" onclick="calcCl()">C</button><button class="calc-btn" onclick="calcIn('0')">0</button><button class="calc-btn" onclick="verify()" style="background:#f39c12">=</button><button class="calc-btn" style="background:#f39c12">+</button>
+        </div>
+    </div>
+
+    <!-- 基地：iPad 桌面擬態 -->
+    <div id="secret-base">
+        <div id="app-grid">
+            <div class="app-wrapper" onclick="go('Google', 'https://google.com')"><div class="app-icon">🔍</div><div class="app-label">Google</div></div>
+            <div class="app-wrapper" onclick="go('Bilibili', 'https://bilibili.com')"><div class="app-icon">📺</div><div class="app-label">B站</div></div>
+            <div class="app-wrapper" onclick="go('抖音', 'https://douyin.com')"><div class="app-icon" style="background:#000; color:#fff;">🎵</div><div class="app-label">抖音</div></div>
+            <div class="app-wrapper" onclick="go('中羽在綫', 'https://badmintoncn.com')"><div class="app-icon">🏸</div><div class="app-label">中羽</div></div>
+            <div class="app-wrapper" onclick="go('Gemini', 'https://google.com')"><div class="app-icon" style="background:linear-gradient(135deg,#4285f4,#34a853)">✨</div><div class="app-label">Gemini</div></div>
+            <div class="app-wrapper" onclick="go('99閱讀網', 'https://99csw.com')"><div class="app-icon">📜</div><div class="app-label">99讀</div></div>
+            <div class="app-wrapper" onclick="go('CrazyGames', 'https://crazygames.com')"><div class="app-icon">🎮</div><div class="app-label">遊戲</div></div>
+        </div>
+
+        <div id="dock">
+            <div class="app-wrapper" onclick="go('百度', 'https://baidu.com')"><div class="app-icon">🐾</div><div class="app-label" style="color:#222; text-shadow:none;">百度</div></div>
+            <div class="app-wrapper" onclick="go('維基', 'https://wikipedia.org')"><div class="app-icon">📖</div><div class="app-label" style="color:#222; text-shadow:none;">維基</div></div>
+            <div class="app-wrapper" onclick="panic()"><div class="app-icon" style="background:#d93025; color:#fff;">✕</div><div class="app-label" style="color:#222; text-shadow:none;">退出</div></div>
+        </div>
+    </div>
+
+    <!-- 內嵌視窗 (完美擬態截圖 UI) -->
+    <div id="browser-ui">
+        <div id="top-bar">
+            <div style="display:flex;">
+                <div class="tab-item" onclick="closeGo()">⚙️ Pages <span style="margin-left:10px; color:#aaa;">✕</span></div>
+                <div class="tab-item" id="active-tab-name" style="background:#f8f9fa; font-weight:bold;">載入中...</div>
+            </div>
+            <div class="pdf-links">
+                <span>[S] 《海上的日出》(課後答案).PDF</span>
+                <span>[S] 《風雪中的北平》(課後答案).PDF</span>
+            </div>
+        </div>
+        <div id="exit-pill" onclick="closeGo()">✕ 關閉視窗</div>
+        <iframe id="viewport" src="about:blank"></iframe>
+    </div>
+
+    <script>
+        let input = "";
+        const originalTitle = document.title;
+        
+        // --- 萬言長卷自動生成技術 ---
+        const contentArea = document.getElementById('long-content');
+        const paperBase = "大理國鎮南王世子段譽，拒絕習武、沉迷經論。其身份轉換發生在無量山，這一具有「臨界點」意義的地理空間。龔光傑之劍招在段譽視角下呈現出病態的僵化，這實際上是作者對傳統僵化體制的符號化諷刺。透過數據分析發現，喬峰的身世悲劇在文本第 14 章就已經埋下了伏筆。數位人文的介入，讓我們能更清晰地看見命運矩陣的運作。";
+        for(let i=0; i<250; i++) { 
+            contentArea.innerHTML += `<br><span class="section-title">數位分析卷宗 · 補充資料節點 ${i+5}</span><br>` + paperBase.repeat(6); 
+        }
+
+        function showCalc() { document.getElementById('calc-lock').style.display = 'block'; }
+        function calcIn(n) { input += n; document.getElementById('calc-display').innerText = input; }
+        function calcCl() { input = ""; document.getElementById('calc-display').innerText = "0"; }
+        function verify() { if (input === "123") launch(true); else if (input === "456") launch(false); else calcCl(); }
+        
+        function launch(isReal) {
+            document.getElementById('calc-lock').style.display = 'none';
+            const base = document.getElementById('secret-base'); base.style.display = 'block';
+            if (isReal) { base.className = "base-real"; document.getElementById('main-title').innerText = "系統控制台"; } 
+            else { base.className = "base-fake"; document.getElementById('main-title').innerText = "學術文獻歸檔"; }
+        }
+
+        // 全網統一擬態內嵌功能
+        function go(name, url) {
+            document.getElementById('browser-ui').style.display = 'block';
+            document.getElementById('active-tab-name').innerText = name;
+            document.getElementById('viewport').src = url;
+            document.title = name;
+        }
+
+        function closeGo() {
+            document.getElementById('browser-ui').style.display = 'none';
+            document.getElementById('viewport').src = "about:blank";
+            document.title = "Home";
+        }
+
+        function panic() {
+            document.getElementById('secret-base').style.display = 'none';
+            closeGo(); input = ""; calcCl(); document.title = originalTitle;
+        }
+    </script>
+</body>
+</html>
